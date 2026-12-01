@@ -30,9 +30,9 @@ elif [[ "$distro" == "fedora" || "$distro" == "rhel" || "$distro" == "centos" ]]
 	fi
 elif [[ "$OSTYPE" == darwin* ]]; then
 	distro="macos"
+	command -v brew &> /dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" < /dev/tty
+	eval "$(/opt/homebrew/bin/brew shellenv)"
 	if ! grep -q "source \$HOME/.custom_bashrc" "$HOME/.bashrc"; then
-		command -v brew &> /dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" < /dev/tty
-		eval "$(/opt/homebrew/bin/brew shellenv)"
 		brew install bash bash-completion@2 emacs node
 		echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells
 		chsh -s /opt/homebrew/bin/bash
@@ -99,7 +99,7 @@ fi
 
 if ! command -v bun &> /dev/null; then
 	echo "Bun not found, installing Bun..."
-	curl -fsSL https://bun.com/install | bash
+	curl -fsSL https://bun.com/install | SHELL=/bin/bash bash
 fi
 
 npx_path="$(command -v npx 2> /dev/null || true)"
@@ -107,7 +107,7 @@ if [[ -n "$npx_path" ]] && grep -qx 'exec bunx "\$@"' "$npx_path"; then
 	:
 else
 	if [[ -z "$npx_path" ]]; then
-		npx_path="/usr/bin/npx"
+		npx_path="${HOMEBREW_PREFIX:-/usr}/bin/npx"
 	fi
 	echo "Replacing npx with a bunx wrapper at $npx_path..."
 	cat << 'EOF' | sudo tee "$npx_path" > /dev/null
