@@ -10,7 +10,7 @@ Only put comments if strictly necessary, if you really should put in a comment, 
 
 No chit-chat, no large code output, keep it simple. I don't need to read a novel.
 
-When committing anything, use "Dan" as the name, and "d.elia@outlook.com" as the email. DO NOT use my JAAUK email.
+When committing anything, use the name and email saved in git's config.
 
 ## Commit Messages
 
