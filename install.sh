@@ -31,7 +31,7 @@ elif [[ "$distro" == "fedora" || "$distro" == "rhel" || "$distro" == "centos" ]]
 elif [[ "$OSTYPE" == darwin* ]]; then
 	distro="macos"
 	if ! grep -q "source \$HOME/.custom_bashrc" "$HOME/.bashrc"; then
-		command -v brew &> /dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+		command -v brew &> /dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" < /dev/tty
 		eval "$(/opt/homebrew/bin/brew shellenv)"
 		brew install bash bash-completion@2 emacs node
 		echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells
