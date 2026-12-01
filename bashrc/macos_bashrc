@@ -1,0 +1,7 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+[[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]] && . /opt/homebrew/etc/profile.d/bash_completion.sh
+unalias open
+alias i="brew install"
+alias autoremove='brew autoremove'
+
+declare -A packageManagers=( ["Homebrew"]="brew update && brew upgrade" ["Bun"]="bun upgrade && bun update -g --latest" )

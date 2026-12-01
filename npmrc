@@ -1,1 +1,1 @@
-prefix=/home/dan/.bun
+prefix=${HOME}/.bun

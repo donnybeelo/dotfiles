@@ -195,7 +195,9 @@ npx() { nvm_lazy_load; npx "$@"; }
 # a shared /home across a dual boot can only point that symlink at one distro.
 # Falls back to ~/.extra_bashrc for copy-mode installs (no repo alongside).
 __distro=$(awk -F= '/^ID=/{gsub(/"/,"");print $2}' /etc/os-release 2>/dev/null)
+[[ "$OSTYPE" == darwin* ]] && __distro=macos
 case "$__distro" in
+	macos) __extra=macos_bashrc ;;
 	arch | manjaro) __extra=arch_bashrc ;;
 	ubuntu | debian | raspbian) __extra=ubuntu_bashrc ;;
 	fedora | rhel | centos) __extra=fedora_bashrc ;;
