@@ -64,11 +64,12 @@ for file in "$DOTFILES_DIR"/*; do
 	fi
 done
 
-mkdir -p "$HOME/.config"
+mkdir -p "$HOME/.config" "$HOME/.claude"
 
 if [[ "$DOTFILES_DIR" = "/tmp/dotfiles" ]]; then
 	cp -r /tmp/dotfiles/config/* $HOME/.config
 	cp /tmp/dotfiles/bashrc/bashrc_mold $HOME/.custom_bashrc
+	cp /tmp/dotfiles/claude/CLAUDE.md $HOME/.claude/CLAUDE.md
 	case "$distro" in
 		"arch") cp /tmp/dotfiles/bashrc/arch_bashrc $HOME/.extra_bashrc ;;
 		"debian") cp /tmp/dotfiles/bashrc/ubuntu_bashrc $HOME/.extra_bashrc ;;
@@ -78,6 +79,7 @@ if [[ "$DOTFILES_DIR" = "/tmp/dotfiles" ]]; then
 else
 	ln -sf $DOTFILES_DIR/config/* $HOME/.config/
 	ln -sf $DOTFILES_DIR/bashrc/bashrc_mold $HOME/.custom_bashrc
+	ln -sf $DOTFILES_DIR/claude/CLAUDE.md $HOME/.claude/CLAUDE.md
 	case "$distro" in
 		"arch") ln -sf $DOTFILES_DIR/bashrc/arch_bashrc $HOME/.extra_bashrc ;;
 		"debian") ln -sf $DOTFILES_DIR/bashrc/ubuntu_bashrc $HOME/.extra_bashrc ;;
@@ -85,6 +87,8 @@ else
 		"macos") ln -sf $DOTFILES_DIR/bashrc/macos_bashrc $HOME/.extra_bashrc ;;
 	esac
 fi
+
+ln -sf $HOME/.claude/CLAUDE.md $HOME/.config/zed/AGENTS.md
 
 # Add custom bashrc sourcing if not already present
 if ! grep -q "source \$HOME/.custom_bashrc" "$HOME/.bashrc"; then
